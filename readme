@@ -1,1 +1,13 @@
-Trying to learn
+# TaskFlow
+
+TaskFlow is a lightweight browser app for managing personal tasks. It lets you add tasks with due dates and priorities, mark them complete, delete them, and filter the list by all, open, or done tasks.
+
+## Run locally
+
+Open `index.html` directly in a browser, or serve the folder with:
+
+```bash
+python3 -m http.server 4173
+```
+
+Then visit `http://127.0.0.1:4173`.
