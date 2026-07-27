@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TaskFlow — Task Manager</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero" aria-labelledby="app-title">
+        <div>
+          <p class="eyebrow">Personal planner</p>
+          <h1 id="app-title">TaskFlow</h1>
+          <p class="hero-copy">Capture tasks, set priorities, and keep your day moving with a focused task board.</p>
+        </div>
+        <div class="stats" aria-label="Task statistics">
+          <span><strong id="total-count">0</strong>Total</span>
+          <span><strong id="open-count">0</strong>Open</span>
+          <span><strong id="done-count">0</strong>Done</span>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="new-task-heading">
+        <h2 id="new-task-heading">Add a task</h2>
+        <form id="task-form" class="task-form">
+          <label>
+            Task name
+            <input id="task-title" name="title" type="text" placeholder="e.g. Draft project brief" required />
+          </label>
+          <label>
+            Due date
+            <input id="task-due" name="due" type="date" />
+          </label>
+          <label>
+            Priority
+            <select id="task-priority" name="priority">
+              <option value="Low">Low</option>
+              <option value="Medium" selected>Medium</option>
+              <option value="High">High</option>
+            </select>
+          </label>
+          <button type="submit">Add task</button>
+        </form>
+      </section>
+
+      <section class="toolbar" aria-label="Task filters">
+        <button class="filter active" type="button" data-filter="all">All</button>
+        <button class="filter" type="button" data-filter="open">Open</button>
+        <button class="filter" type="button" data-filter="done">Done</button>
+      </section>
+
+      <section class="panel task-panel" aria-labelledby="task-list-heading">
+        <h2 id="task-list-heading">My tasks</h2>
+        <ul id="task-list" class="task-list"></ul>
+        <p id="empty-state" class="empty-state">No tasks yet. Add your first task above.</p>
+      </section>
+    </main>
+
+    <template id="task-template">
+      <li class="task-card">
+        <label class="task-check">
+          <input type="checkbox" />
+          <span class="sr-only">Mark task complete</span>
+        </label>
+        <div class="task-content">
+          <strong class="task-title"></strong>
+          <span class="task-meta"></span>
+        </div>
+        <span class="priority"></span>
+        <button class="delete" type="button" aria-label="Delete task">×</button>
+      </li>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
